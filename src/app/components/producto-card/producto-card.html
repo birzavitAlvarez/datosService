@@ -1,0 +1,10 @@
+<div class="bg-white rounded-lg shadow-lg p-6 border border-gray-100 hover:shadow-xl transition-all duration-300">
+  <h3 class="text-xl font-bold text-gray-800">{{ producto.nombre }}</h3>
+  <p class="text-green-600 text-3xl font-bold mt-2">${{ producto.precio }}</p>
+  <p class="text-gray-600 mt-1">Stock: <span class="font-semibold">{{ producto.stock }}</span> unidades</p>
+  <button 
+    (click)="eliminar()"
+    class="mt-4 bg-red-500 hover:bg-red-600 text-white font-semibold px-4 py-2 rounded-lg transition-all duration-300 w-full">
+    Eliminar
+  </button>
+</div>

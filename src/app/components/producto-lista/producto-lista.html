@@ -1,0 +1,49 @@
+<div class="min-h-screen bg-gray-100 p-8">
+
+  <h1 class="text-4xl font-bold text-center text-blue-600 mb-8">
+    🛒 Tienda de Productos
+  </h1>
+
+  <!-- formulario para agregar -->
+  <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-md p-6 mb-8">
+    <h2 class="text-2xl font-bold text-gray-700 mb-4">Agregar Nuevo Producto</h2>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <input 
+        type="text" 
+        [(ngModel)]="nuevoNombre" 
+        placeholder="Nombre del producto"
+        class="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+      <input 
+        type="number" 
+        [(ngModel)]="nuevoPrecio" 
+        placeholder="Precio"
+        class="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+      <input 
+        type="number" 
+        [(ngModel)]="nuevoStock" 
+        placeholder="Stock"
+        class="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+      <button 
+        (click)="agregarProducto()"
+        class="bg-blue-500 hover:bg-blue-600 text-white font-bold px-6 py-2 rounded-lg transition-all duration-300">
+        + Agregar
+      </button>
+    </div>
+  </div>
+
+  <!-- grid de productos con @for y @empty -->
+  <div class="max-w-7xl mx-auto">
+    @for (producto of productos; track producto.id) {
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <app-producto-card 
+          [producto]="producto" 
+          (productoEliminado)="eliminarProducto($event)">
+        </app-producto-card>
+      </div>
+    } @empty {
+      <div class="text-center text-gray-500 text-xl py-12">
+        No hay productos disponibles
+      </div>
+    }
+  </div>
+</div>
